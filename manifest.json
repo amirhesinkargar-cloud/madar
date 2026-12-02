@@ -1,0 +1,13 @@
+{
+  "name": "پیام‌رسان مدار",
+  "short_name": "مدار",
+  "description": "پیام‌رسان اجتماعی مدار",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1f2937",
+  "lang": "fa",
+  "dir": "rtl"
+}
