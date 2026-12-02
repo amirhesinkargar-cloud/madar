@@ -447,9 +447,12 @@ body.dark {
 @media(max-width:700px){.filters{padding-top:2px}.quick-actions{padding-bottom:8px}.sidebar-footer{padding:10px}}
 
 </style>
-</head>
-
-<body>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1f2937">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مدار">
+</head><body>
 
 <div class="app">
 
@@ -639,9 +642,7 @@ async function loadMessages(conversationId) {
   }
   renderMessages();
   renderChats();
-}
-
-async function openChat(id) {
+}async function openChat(id) {
   activeChat = id;
   document.body.classList.add('chat-open');
   const chat = chats.find(item => item.id === id);
@@ -809,10 +810,7 @@ async function newChat() {
     console.error(error);
     showError('ساخت گفتگو ناموفق بود.\n' + error.message);
   }
-}
-
-
-function openModal(id){document.getElementById(id).classList.add('open');document.getElementById(id).setAttribute('aria-hidden','false');}
+  }function openModal(id){document.getElementById(id).classList.add('open');document.getElementById(id).setAttribute('aria-hidden','false');}
 function closeModal(id){document.getElementById(id).classList.remove('open');document.getElementById(id).setAttribute('aria-hidden','true');}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
@@ -864,9 +862,7 @@ window.back = back;
 window.showInfo = showInfo;
 
 document.getElementById('search').addEventListener('input', renderChats);
-if (localStorage.getItem('madar_dark') === 'true') document.body.classList.add('dark');
-
-async function startApp() {
+if (localStorage.getItem('madar_dark') === 'true') document.body.classList.add('dark');async function startApp() {
   const { data: { session }, error } = await supabase.auth.getSession();
   if (error) throw error;
   if (!session) {
@@ -894,5 +890,14 @@ startApp().catch(error => {
 });
 </script>
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Madar PWA فعال شد"))
+      .catch(error => console.error("PWA Error:", error));
+  });
+}
+</script>
 </body>
 </html>
